@@ -1,0 +1,15 @@
+case=valid seq=1 ephemeral=eph1 result=ACCEPT
+case=rotation seq=2 ephemeral=eph2 result=ACCEPT
+case=stale-replay seq=1 stored_seq=2 result=REJECT stale-sequence
+case=wrong-master seq=3 result=REJECT bad-master-signature
+case=expired-policy seq=3 result=REJECT expired-policy
+case=revoked seq=4294967295 ephemeral=None result=ACCEPT revoked
+case=after-revoke seq=4 result=REJECT stale-sequence
+result case=after-revoke final=REJECT stale-sequence expected=REJECT stale-sequence
+result case=expired final=REJECT expired-policy expected=REJECT expired-policy
+result case=revoked final=ACCEPT revoked expected=ACCEPT revoked
+result case=rotation final=ACCEPT expected=ACCEPT
+result case=stale-replay final=REJECT stale-sequence expected=REJECT stale-sequence
+result case=valid final=ACCEPT expected=ACCEPT
+result case=wrong-master final=REJECT bad-master-signature expected=REJECT bad-master-signature
+harness=PASS
